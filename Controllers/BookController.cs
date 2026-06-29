@@ -12,6 +12,13 @@ public class BookController : Controller
         _context = context;
     }
 
+    public IActionResult Index()
+{
+    var books = _context.Books.OrderBy(b => b.GSUBookId).ToList();
+    return View(books);
+}
+
+
     [HttpGet]
     public IActionResult Add()
     {
@@ -23,7 +30,7 @@ public class BookController : Controller
     {
         _context.Books.Add(book);
         _context.SaveChanges();
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Book");
     }
 
     [HttpGet]
@@ -41,7 +48,7 @@ public class BookController : Controller
     {
         _context.Books.Update(book);
         _context.SaveChanges();
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Book");
     }
 
     // GET: confirm deletion
@@ -64,7 +71,6 @@ public class BookController : Controller
             _context.Books.Remove(book);
             _context.SaveChanges();
         }
-
-        return RedirectToAction("Index", "Home");
+return RedirectToAction("Index", "Book");
     }
 }

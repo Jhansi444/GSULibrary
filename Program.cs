@@ -24,12 +24,12 @@ app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapStaticAssets();
+app.UseStaticFiles();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller}/{action}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Book}/{action=Index}/{id?}");
+   
 
 
 app.Run();
